@@ -1,46 +1,88 @@
-# Creando la clase Nodo
-class Node:
-  # Constructor 
-  def __init__(self, data=None):
-    self.data = data
-    self.next = None
+# Importando la clase nodo desde el archivo s02t0101_linked_list.py
+from s02t0201_Linked_list import Node
 
-  def inter(self):
-    current = self
-    while current: 
-      value = current.data
-      current = current.next
-      yield value
+# Creando la clase de una lista enlazada
+class SinglyLinkedList:
 
+    # Constructor
+    def __init__(self):
+        self.head = None
+        self.tail = None
+        self.size = 0
 
-#creando una funcion principal
+    # Metodo de insercion de Nodo en la lista
+    def append(self, data):
+        # Se crea un nuevo nodo
+        new_node = Node(data)
+
+        # Si hay un tail, el nuevo nodo pasa a ser el nuevo tail
+        if self.tail:
+            self.tail.next = new_node
+            self.tail = new_node 
+        # Si no hay tail
+        else:
+            self.talil = new_node
+            self.head = new_node
+        # Se incrementa size en 1
+        self.size += 1
+        
+    # Insertando en posicion intermedia
+    # [A -> B -> C] -1 3
+    # [o 1 2]
+    # size = 3
+    def append_at_location(self, data, index):
+        if index < 1 or index > self.size + 1:
+            raise IndexError(f"Indice {index} fuera de rango")
+
+        # Crear un nuevo nodo
+        new_node = Node(data)
+
+        # Insertar al inicio de la lista
+        if index == 1:
+            new_node.next = self.head
+            self.head = new_node
+            if self.tail == None:
+                self.tail = new_node
+            # Incremento en 1 el tamaño
+            self.size += 1
+            # Creando variables de control para las inseciones intermedias
+            current = self.head
+            preview = None
+            position = 1
+
+            #Traversal (recorrido)
+            while current is not None and position < index:
+            
+              prev =current
+              current = current.next
+              position +=1
+            
+            #Llegando a la posicion 
+            #Estoy al final ?
+            if current in None:
+                prev.next = new_node
+                self.tail = new_node
+                self.size +=1
+                return 
+            #si llegamos a un posicion 
+            #intermedia
+            
+
+# Se crea la funcion principal
 def main():
-  #codigo de prueba 
+    # Creando una instancia de una lista enlazada
+    my_list = SinglyLinkedList()
+    # Agregando elementos a la lista
+    my_list.append(30)
+    my_list.append(59)
+    my_list.append(80)
+    my_list.append(100)
 
-  # Testear nuestra clase nodo 
-  node_01 = Node("eggs")
-  node_02 = Node("ham")
-  node_03 = Node("bacon")
-
-  #print("🔗NODES SIN ENLAZAR🔗")
-  #print (f"Node 01: D:{node_01.data} - N:{node_01.next}")
-  #print (f"Node 02: D:{node_02.data} - N:{node_02.next}")
-  #print (f"Node 03: D:{node_03.data} - N:{node_03.next}")
-
-  # Enlazando los nodos 
-  node_01.next = node_02
-  node_02.next = node_03
-
-  #print("🔗NODE ENLAZADOSS🔗")
-  #print (f"Node 01: D:{node_01.data} - N:{node_01.next}")
-  #print (f"Node 02: D:{node_02.data} - N:{node_02.next}")
-  #print (f"Node 03: D:{node_03.data} - N:{node_03.next}")
-
-  #list traversaol(recorrido de la lista)
-  for node_value in node_01.inter():
-    print(node_value)
+    # Recorrer la lista
+    for value in my_list.head.iter():
+        print(f"{value}, ", end=" ")
+    print()
 
 
-#invicando a main 
 if __name__ == "__main__":
- main()
+    main()
