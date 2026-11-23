@@ -1,5 +1,6 @@
 # Importando la clase nodo desde el archivo s02t0101_linked_list.py
-from s02t0201_Linked_list import Node
+from s02t0201_L 
+inked_list import Node
 
 # Creando la clase de una lista enlazada
 class SinglyLinkedList:
